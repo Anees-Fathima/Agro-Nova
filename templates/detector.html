@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🌾 Smart Farming AI</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        margin: 0;
+        font-family: "Segoe UI", sans-serif;
+        background: linear-gradient(135deg, #e0f2f1, #f1f8e9);
+        color: #333;
+      }
+
+      /* Navbar */
+      .navbar {
+        background: #ffffffcc;
+        backdrop-filter: blur(10px);
+        padding: 15px 30px;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      .navbar-brand {
+        font-weight: 700;
+        color: #2e7d32;
+      }
+
+      .navbar-nav a {
+        margin-left: 20px;
+        color: #2e7d32;
+        font-weight: 500;
+        text-decoration: none;
+        position: relative;
+        padding-bottom: 3px;
+        transition: color 0.3s;
+      }
+
+      .navbar-nav a::after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 2px;
+        left: 0;
+        bottom: 0;
+        background-color: #43a047;
+        transition: width 0.3s ease-in-out;
+      }
+
+      .navbar-nav a:hover {
+        color: #43a047;
+      }
+
+      .navbar-nav a:hover::after {
+        width: 100%;
+      }
+
+      /* Hero section */
+      .main-wrapper {
+        max-width: 900px;
+        margin: 80px auto 40px;
+        text-align: center;
+      }
+
+      .main-wrapper h1 {
+        font-size: 2.5rem;
+        color: #2e7d32;
+        margin-bottom: 15px;
+        text-shadow: 1px 1px 2px #a5d6a7;
+      }
+
+      .tagline {
+        font-size: 1.2rem;
+        color: #555;
+        margin-bottom: 40px;
+      }
+
+      /* Upload Card */
+      .upload-card {
+        margin: auto;
+        padding: 30px;
+        border-radius: 20px;
+        width: 100%;
+        max-width: 500px;
+        background: #ffffffcc;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s, box-shadow 0.3s;
+      }
+
+      .upload-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+      }
+
+      input[type="file"] {
+        width: 90%;
+        margin-top: 10px;
+        padding: 10px;
+        margin-bottom: 15px;
+        font-size: 1rem;
+        border-radius: 10px;
+        border: 1px solid #ccc;
+      }
+
+      button {
+        background: linear-gradient(90deg, #4caf50, #66bb6a);
+        color: white;
+        font-size: 1.2rem;
+        padding: 12px 25px;
+        border-radius: 30px;
+        border: none;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      button:hover {
+        background: linear-gradient(90deg, #43a047, #388e3c);
+        transform: scale(1.05);
+      }
+
+      /* Result Section */
+      .results {
+        margin-top: 40px;
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+        align-items: center;
+      }
+
+      .result-card {
+        padding: 25px;
+        border-radius: 15px;
+        text-align: center;
+        width: 90%;
+        max-width: 500px;
+        background: #ffffffcc;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        backdrop-filter: blur(5px);
+        animation: fadeInUp 0.8s ease forwards;
+      }
+
+      .result-card img {
+        margin-top: 15px;
+        border-radius: 12px;
+        max-width: 280px;
+        border: 2px solid #a5d6a7;
+      }
+
+      @keyframes fadeInUp {
+        from {
+          transform: translateY(40px);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0px);
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light shadow-sm">
+      <div class="container">
+        <a class="navbar-brand fw-bold">🌾AGRONOVA</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav">
+            <li class="nav-item"><a class="nav-link" href="{{ url_for('agro_ui') }}">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="{{ url_for('recommend') }}">Recommend</a></li>
+            <li class="nav-item"><a class="nav-link" href="{{ url_for('bot') }}">Bot</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+      <h1>🌱 Smart Farming AI Detector</h1>
+      <p class="tagline">
+        Instantly detect plant diseases and get AI-based recommendations for healthier crops!
+      </p>
+
+      <!-- Upload Form -->
+      <form action="{{ url_for('detector') }}" method="POST" enctype="multipart/form-data">
+        <div class="upload-card">
+          <h2>🌿 Upload Your Crop Image</h2>
+          <input type="file" name="file" accept="image/*" required />
+          <br />
+          <button type="submit">🔍 Analyze</button>
+        </div>
+      </form>
+
+      <!-- Result section (hidden until prediction exists) -->
+      {% if prediction %}
+      <div class="results">
+        <div class="result-card">
+          <h3>Prediction Result</h3>
+          <p><strong>Disease:</strong> {{ prediction }}</p>
+
+          <h4>📋 Description</h4>
+          <p>{{ description }}</p>
+
+          <h4>💊 Recommended Treatment</h4>
+          <p>{{ treatment }}</p>
+
+          {% if image_path %}
+          <img src="{{ url_for('static', filename=image_path) }}" alt="Uploaded Leaf" />
+          {% endif %}
+        </div>
+      </div>
+      {% endif %}
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
